@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Task - Everyday-Task</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="add-task-page">
+  <header class="site-header">
+    <div class="site-branding">
+      <a href="index.html" class="site-title">Everyday-Task</a>
+    </div>
+    <div class="site-nav-wrap">
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="#about-section">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="todo-card" aria-label="Add Task">
+      <header class="todo-header">
+        <p class="todo-eyebrow">Today's Entry</p>
+        <h1 class="todo-title">The Daily Ledger</h1>
+        <p class="todo-subtitle">Stay organized, one task at a time.</p>
+      </header>
+
+      <form class="todo-form" id="todo-form" autocomplete="off">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="Enter a task..."
+          aria-label="New task"
+          maxlength="200"
+        />
+        <button type="submit" class="btn btn-primary" id="add-btn">
+          <span class="btn-label">Add</span>
+        </button>
+      </form>
+
+      <ul class="todo-list" id="todo-list" aria-live="polite" hidden></ul>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">&#10022;</div>
+        <p class="empty-title">Your ledger is empty</p>
+        <p class="empty-sub">Add your first task above to get started.</p>
+      </div>
+
+      <footer class="todo-footer" id="todo-footer" hidden>
+        <span class="todo-count" id="todo-count">0 items left</span>
+        <span class="todo-dot" aria-hidden="true">&#8226;</span>
+        <span class="todo-progress" id="todo-progress">0 of 0 done</span>
+      </footer>
+    </section>
+  </main>
+
+  <section class="about-section" id="about-section">
+    <div class="about-content">
+      <h2>About Everyday-Task</h2>
+      <p>Everyday-Task is a simple, classically-styled to-do list. Add what you need to get done today here, then check the Dashboard to browse and filter everything you've logged by date.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer-main">
+    <ul class="social-links">
+      <li>
+        <a href="mailto:sunnymishrac8a@gmail.com" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </li>
+      <li>
+        <a href="https://github.com/sunnymishraatf-lgtm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/sunny-mishra-685129337/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@its-devsunny" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+      </li>
+    </ul>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
