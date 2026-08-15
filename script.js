@@ -1,17 +1,11 @@
 (() => {
   'use strict';
 
-  // --- Common Elements & Variables ---
   const navToggle = document.getElementById('nav-toggle');
   const siteNav = document.getElementById('site-nav');
   const STORAGE_KEY = 'everyday-task.tasks.v1';
   let tasks = loadTasks();
 
-  // Render hooks — assigned by whichever page-specific block below actually
-  // runs on this page. Declaring them here (instead of as `function` inside
-  // an `if` block) keeps them reachable from addTask/toggleTask/deleteTask,
-  // which live outside those blocks. Without this, the list never
-  // re-rendered after adding/checking/deleting a task until a manual refresh.
   let renderAddTaskPage = null;
   let renderDashboardPage = null;
 
@@ -21,8 +15,6 @@
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      // Backfill createdAt for any tasks saved before this field existed,
-      // otherwise date grouping breaks on "Invalid Date".
       parsed.forEach((t) => {
         if (!t.createdAt) t.createdAt = new Date().toISOString();
       });
@@ -49,7 +41,6 @@
     return tasks.findIndex((task) => task.id === id);
   }
 
-  // Get local date string (YYYY-MM-DD) from a date string or Date object
   function getLocalDateKey(date) {
     const d = new Date(date);
     const year = d.getFullYear();
@@ -88,7 +79,6 @@
     if (renderDashboardPage) renderDashboardPage();
   }
 
-  // --- Nav Menu (defensive: only attach if elements exist) ---
   if (navToggle && siteNav) {
     const openMenu = () => {
       navToggle.setAttribute('aria-expanded', 'true');
@@ -126,9 +116,6 @@
     });
   }
 
-  // --- Page-specific Logic ---
-
-  // Logic for index.html (Add Task page)
   if (document.getElementById('todo-form')) {
     const form = document.getElementById('todo-form');
     const input = document.getElementById('todo-input');
@@ -242,7 +229,6 @@
     renderAddTaskPage();
   }
 
-  // Logic for dashboard.html
   if (document.getElementById('dashboard-page')) {
     const container = document.getElementById('todo-list-container');
     const emptyState = document.getElementById('empty-state');
